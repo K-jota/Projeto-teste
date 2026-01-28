@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultoria Fitness | Site para teste</title>
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #ccff00;
+            --dark-bg: #121212;
+            --light-bg: #1e1e1e;
+            --text-color: #ffffff;
+            --gray-text: #b3b3b3;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        /* --- HEADER E MENU --- */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            height: 80px;
+            /* Altura fixa */
+            padding: 0 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Ícone Hambúrguer */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 28px;
+            height: 3px;
+            margin: 6px auto;
+            background-color: white;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Botão Verde Padrão */
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            margin-top: 20px;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Hero / Capa */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 20px 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .hero-content span {
+            color: var(--primary-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Benefícios */
+        .benefits {
+            padding: 100px 5%;
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--dark-bg);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--primary-color);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* Sobre */
+        .about {
+            padding: 100px 5%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            color: var(--gray-text);
+        }
+
+        /* Botão Flutuante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float img {
+            width: 35px;
+            height: 35px;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+
+            /* Ajustes de Texto */
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about {
+                flex-direction: column;
+            }
+
+            /* Lógica do Menu Hambúrguer */
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                /* Logo abaixo do header */
+                gap: 0;
+                flex-direction: column;
+                background-color: rgba(18, 18, 18, 0.98);
+                width: 100%;
+                height: calc(100vh - 80px);
+                text-align: center;
+                transition: 0.3s;
+                border-top: 1px solid #333;
+                justify-content: center;
+            }
+
+            .nav-item {
+                margin: 25px 0;
+            }
+
+            .nav-link {
+                font-size: 1.5rem;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Projeto Teste <span style="color:white">KJ</span></div>
+
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#inicio" class="nav-link">Início</a></li>
+                <li class="nav-item"><a href="#como-funciona" class="nav-link">Como Funciona</a></li>
+                <li class="nav-item"><a href="#sobre" class="nav-link">Sobre Mim</a></li>
+                <li class="nav-item"><a href="https://wa.me/5511999999999" class="nav-link"
+                        style="color:var(--primary-color)">Contato</a></li>
+            </ul>
+        </nav>
+
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>O corpo que você deseja <br><span>começa aqui</span>.</h1>
+            <p>Consultoria personalizada para você atingir seus objetivos, seja hipertrofia ou emagrecimento, sem perder
+                tempo.</p>
+
+            <a href="https://wa.me/5511999999999?text=Olá,%20quero%20começar!" class="btn-whatsapp" target="_blank">
+                QUERO COMEÇAR AGORA
+            </a>
+        </div>
+    </section>
+
+    <section class="benefits" id="como-funciona">
+        <h2 class="section-title">Como Funciona?</h2>
+        <div class="benefits-grid">
+            <div class="card">
+                <h3>Treino Personalizado</h3>
+                <p>Montagem de treino baseada na sua rotina, equipamentos disponíveis e limitações físicas.</p>
+            </div>
+            <div class="card">
+                <h3>Acompanhamento</h3>
+                <p>Suporte via WhatsApp para tirar dúvidas sobre execução e ajustes de carga sempre que precisar.</p>
+            </div>
+            <div class="card">
+                <h3>Dieta e Nutrição</h3>
+                <p>Orientações nutricionais alinhadas ao seu treino para acelerar seus resultados.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="sobre">
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1470&auto=format&fit=crop"
+                alt="Foto do Treinador">
+        </div>
+        <div class="about-text">
+            <h2 class="section-title" style="text-align: left;">Quem sou eu?</h2>
+            <p>Olá, sou <strong>KJ Site teste</strong>, especialista em fisiologia do exercício com mais de 10 anos de
+                experiência.</p>
+            <br>
+            <p>Já ajudei centenas de alunos a recuperarem a autoestima e a saúde através de uma metodologia simples e
+                eficiente.</p>
+            <br>
+            <a href="https://wa.me/5511999999999?text=Olá,%20vi%20seu%20site%20e%20quero%20saber%20mais!"
+                class="btn-whatsapp" target="_blank">
+                Falar com o Treinador
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Consultoria Fitness. Todos os direitos reservados.</p>
+    </footer>
+
+    <a href="https://wa.me/5511999999999" class="whatsapp-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+
+    <script>
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+
+        // Fecha o menu ao clicar em um link
+        document.querySelectorAll(".nav-link").forEach(n => n.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        }));
+    </script>
+
+</body>
+
+</html>
